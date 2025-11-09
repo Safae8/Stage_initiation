@@ -1,0 +1,237 @@
+/* Styles de base */
+.pending-users-container {
+  background-color: #121212;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pending-users-title {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #333;
+}
+
+.no-pending-message {
+  color: #888;
+  text-align: center;
+  padding: 2rem;
+  font-style: italic;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.user-card {
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #333;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.user-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  border-color: #3a5c8d;
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #3a5c8d 0%, #2d4a75 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.user-details {
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+}
+
+.user-name {
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.user-email {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin: 0 0 1rem 0;
+  word-break: break-all;
+}
+
+.user-role-badge {
+  display: inline-block;
+  background-color: #333;
+  color: #e0e0e0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Boutons d'action */
+.user-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: auto;
+}
+
+.action-btn {
+  flex: 1;
+  border: none;
+  padding: 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  transition: all 0.3s;
+  color: white;
+}
+
+.action-btn .btn-text {
+  transition: opacity 0.2s;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+.approve-btn {
+  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+}
+
+.approve-btn:hover {
+  background: linear-gradient(135deg, #3d8b40 0%, #1b5e20 100%);
+}
+
+.reject-btn {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+}
+
+.reject-btn:hover {
+  background: linear-gradient(135deg, #e53935 0%, #b71c1c 100%);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Styles responsives */
+@media (max-width: 768px) {
+  .pending-users-container {
+    padding: 1rem;
+    border-radius: 0;
+    box-shadow: none;
+    padding-top: 5rem;
+  }
+
+  .pending-users-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .users-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0.5rem;
+  }
+
+  .user-card {
+    padding: 1rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .user-details {
+    margin-bottom: 0;
+    overflow: hidden;
+  }
+
+  .user-name {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-email {
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .user-role-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .action-btn {
+    padding: 0.5rem;
+    min-width: 40px;
+    height: 40px;
+  }
+
+  .btn-text {
+    display: none;
+  }
+
+  .no-pending-message {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-card {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .action-btn {
+    min-width: 36px;
+    padding: 0.4rem;
+  }
+}

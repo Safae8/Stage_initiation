@@ -1,0 +1,109 @@
+/* ApprovedUsers.css */
+.approved-users-container {
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  margin: 1rem 0;
+}
+
+.approved-users-container h3 {
+  color: #d2cec9;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.5rem;
+}
+
+.approved-users-container p {
+  color: #d2cec9;
+  text-align: center;
+  padding: 1rem;
+}
+
+.approved-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+}
+
+.approved-users-table thead {
+  background-color: #2d2d2d;
+}
+
+.approved-users-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 500;
+  color: #d2cec9;
+}
+
+.approved-users-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.approved-users-table tr:last-child td {
+  border-bottom: none;
+}
+
+.approved-users-table tr:hover {
+  background-color: #252525;
+}
+
+.delete-button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s;
+}
+
+.delete-button:hover {
+  background-color: #c0392b;
+  transform: translateY(-1px);
+}
+
+.delete-button:active {
+  transform: translateY(0);
+}
+
+/* Animation pour les lignes du tableau */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.approved-users-table tbody tr {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Version mobile */
+@media (max-width: 768px) {
+  .approved-users-container {
+    padding-top: 9rem;
+  }
+  
+  .approved-users-table {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  .delete-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .approved-users-table th,
+  .approved-users-table td {
+    padding: 0.75rem 0.5rem;
+    padding-right: 1px;
+    font-size: 0.9em;
+  }
+
+}

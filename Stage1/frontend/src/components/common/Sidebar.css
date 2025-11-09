@@ -1,0 +1,141 @@
+/* Styles pour le bouton hamburger */
+.mobile-menu-toggle {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1000;
+  background: #2d3748;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Styles de base pour la sidebar */
+.sidebar {
+  background-color: #1e1e1e;
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  right: 0;
+  top: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 999;
+}
+
+.sidebar-header {
+  padding: 0 20px 5px;
+  border-bottom: 1px solid #333;
+}
+
+.sidebar-tabs {
+  flex: 1;
+  padding: 10px 0;
+  list-style: none;
+  margin: 0;
+  overflow-y: auto;
+}
+
+.tab-item {
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin: 2px 0;
+  font-size: 0.9rem;
+}
+
+.tab-item:hover {
+  background-color: #252525;
+}
+
+.tab-item.active {
+  background-color: #3a5c8d;
+}
+
+.tab-icon {
+  margin-right: 10px;
+  width: 20px;
+  color: #aaa;
+}
+
+.tab-item.active .tab-icon {
+  color: #fff;
+}
+
+.logout-item {
+  margin-top: 10px;
+  border-top: 1px solid #333;
+  padding-top: 10px;
+}
+
+.sidebar-footer {
+  padding: 10px 20px;
+  border-top: 1px solid #333;
+  text-align: center;
+}
+
+.app-version {
+  font-size: 0.75rem;
+  color: #666;
+  margin: 0;
+}
+
+/* Styles pour mobile */
+@media (max-width: 968px) {
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .sidebar {
+    left: -250px;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.mobile-open {
+    left: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar.mobile-open::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 250px;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+  }
+
+  .tab-item {
+    justify-content: flex-start;
+    padding: 10px 15px;
+  }
+
+  .tab-icon {
+    margin-right: 10px;
+    font-size: 1rem;
+  }
+}
+
+/* Pour les navigateurs WebKit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px; /* largeur de la barre verticale */
+  height: 8px; /* hauteur de la barre horizontale */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* Fond de la zone de scroll */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(53, 53, 53); /* Couleur de la barre de défilement */
+  border-radius: 10px;
+}

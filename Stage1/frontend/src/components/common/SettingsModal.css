@@ -1,0 +1,247 @@
+/* SettingsModal.css */
+
+.sm-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.sm-modal {
+  background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+  padding: 2.5rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 480px;
+  position: relative;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  color: #e0e0e0;
+  border: 1px solid #333;
+  animation: sm-modalFadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+.sm-modal::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+  z-index: 0;
+}
+
+@keyframes sm-modalFadeIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sm-modal-title {
+  margin: 0 0 2rem 0;
+  color: #ffffff;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.sm-close-button {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.sm-close-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.sm-message {
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin-bottom: 1.8rem;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(5px);
+  border: 1px solid transparent;
+}
+
+.sm-message-error {
+  background: rgba(239, 83, 80, 0.15);
+  border-color: rgba(239, 83, 80, 0.3);
+  color: #ff6b6b;
+}
+
+.sm-message-success {
+  background: rgba(46, 204, 113, 0.15);
+  border-color: rgba(46, 204, 113, 0.3);
+  color: #2ecc71;
+}
+
+.sm-message-icon {
+  margin-right: 12px;
+  font-size: 1.1rem;
+}
+
+.sm-form {
+  position: relative;
+  z-index: 1;
+}
+
+.sm-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.sm-input-group {
+  position: relative;
+}
+
+.sm-input-group label {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: #ccc;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.sm-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(30, 30, 30, 0.7);
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.sm-input:focus {
+  outline: none;
+  border-color: #555;
+  background: rgba(40, 40, 40, 0.7);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+
+.sm-input-error {
+  border-color: #ff6b6b !important;
+  background: rgba(239, 83, 80, 0.1) !important;
+}
+
+.sm-error-text {
+  color: #ff6b6b;
+  font-size: 0.82rem;
+  margin-top: 8px;
+  display: block;
+  padding-left: 5px;
+}
+
+.sm-form-actions {
+  margin-top: 2.5rem;
+}
+
+.sm-button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sm-primary-button {
+  background: linear-gradient(135deg, #2c3e50, #1a1a1a);
+  color: white;
+  border: 1px solid #3d4d5e;
+}
+
+.sm-primary-button:hover {
+  background: linear-gradient(135deg, #34495e, #2c3e50);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.sm-primary-button:disabled {
+  background: #2d2d2d;
+  color: #777;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.sm-spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: sm-spin 1s linear infinite;
+}
+
+@keyframes sm-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .sm-modal {
+    padding: 1.8rem;
+    width: 95%;
+  }
+  
+  .sm-modal-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .sm-form-fields {
+    gap: 1.5rem;
+  }
+  
+  .sm-input {
+    padding: 12px 16px;
+  }
+  
+  .sm-button {
+    padding: 14px;
+  }
+}
