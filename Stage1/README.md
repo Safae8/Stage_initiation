@@ -19,6 +19,35 @@ Ce projet a été réalisé dans le cadre d'un stage d'initiation. Il s'agit d'u
 - **Tâches automatisées :** Nettoyage programmé des historiques via des tâches Cron.
 - **Authentification sécurisée :** Système de connexion et de protection des routes basé sur les rôles.
 
+##  Structure du Projet
+
+Voici un aperçu de l'arborescence globale du projet :
+
+```text
+Stage1/
+│
+├── backend/                  # Serveur Node.js & Express
+│   ├── controllers/          # Logique métier et traitement des requêtes
+│   ├── middleware/           # Middlewares (authentification, gestion des rôles, etc.)
+│   ├── models/               # Schémas de base de données (MongoDB / Mongoose)
+│   ├── routes/               # Définition des endpoints de l'API REST
+│   ├── utils/                # Fonctions utilitaires
+│   ├── server.js             # Point d'entrée principal du serveur backend
+│   └── socket.js             # Configuration et gestion des WebSockets (Socket.io)
+│
+├── frontend/                 # Interface utilisateur React.js
+│   ├── public/               # Fichiers statiques et index.html
+│   └── src/                  # Code source de l'application React
+│       ├── components/       # Composants UI réutilisables
+│       ├── contexts/         # Gestion d'état global avec React Context
+│       ├── pages/            # Les différentes vues/pages de l'application
+│       ├── services/         # Appels API via Axios vers le backend
+│       ├── App.js            # Composant racine et routage principal
+│       └── index.js          # Point de montage de l'application React
+│
+└── README.md                 # Ce fichier de documentation
+```
+
 ##  Comment lancer le projet localement
 
 ### Prérequis
@@ -65,4 +94,5 @@ npm start
 L'interface utilisateur s'ouvrira automatiquement dans votre navigateur sur `http://localhost:3000`.
 
 ---
+
 *Projet développé par Safae dans le cadre de son stage d'initiation.*
